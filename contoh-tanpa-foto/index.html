@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Undangan Pernikahan</title>
+<meta property="og:title" content="Undangan Pernikahan">
+<meta property="og:description" content="Kami mengundang Anda di hari bahagia kami.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16302b;--mist:#eef2ef;--gold:#b08d57;--blush:#e8cfc8;--text:#1d2a27;--card:#fff;
+--serif:'Italiana',Georgia,serif;--sans:'Jost',system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--mist:#101c19;--text:#e6ece9;--card:#182925;--blush:#3a2d2a}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;line-height:1.7;color:var(--text);background:var(--mist);padding-bottom:env(safe-area-inset-bottom,0px)}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1}
+h2{font:700 clamp(2rem,7.5vw,2.9rem)/1.15 var(--sans);margin-bottom:1rem;text-align:center}
+section{padding:5rem 1.5rem;max-width:640px;margin:auto;text-align:center}
+p{max-width:52ch;margin-inline:auto}
+button,.btn{font:500 .95rem var(--sans);border:1px solid var(--gold);background:var(--gold);color:#fff;padding:.8rem 1.6rem;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost,button.ghost{background:transparent;color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* Cover: two curtain panels that part */
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;color:#f3ece0;text-align:center;padding:2rem;
+background:transparent;pointer-events:auto}
+#cover::before,#cover::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:var(--ink);transition:transform 1.4s cubic-bezier(.7,0,.2,1);z-index:-1}
+#cover::before{left:0}#cover::after{right:0}
+#cover.open::before{transform:translateX(-100%)}#cover.open::after{transform:translateX(100%)}
+#cover .inner{transition:opacity .6s}
+#cover.open .inner{opacity:0}
+#cover.gone{display:none}
+.cover-names{font-size:clamp(3.5rem,16vw,7rem);letter-spacing:.02em}
+.cover-names span{display:block;font-size:.35em;color:var(--gold);margin:.2em 0}
+.to{margin:2rem 0 1.5rem;font-size:.95rem}
+.to b{display:block;font-weight:500;font-size:1.4rem;margin-top:.2rem}
+
+/* Hero */
+#hero{min-height:100svh;max-width:none;display:grid;place-content:center;background:var(--ink);color:#f3ece0;padding-top:env(safe-area-inset-top,0px)}
+#hero{position:relative;overflow:hidden}
+#hero>*{position:relative;z-index:1}
+#hero.has-photo::before{content:"";position:absolute;inset:0;z-index:0;opacity:.5;background:linear-gradient(rgba(8,18,16,.35),rgba(8,18,16,.65)),var(--photo) center/cover no-repeat}
+#hero .small{color:var(--gold);letter-spacing:.15em;font-size:.85rem}
+#hero h1{font-size:clamp(3.2rem,15vw,6.5rem);margin:1rem 0}
+#hero h1 em{font-style:normal;color:var(--gold);display:block;font-size:.45em}
+.date{font-size:1.1rem}
+
+.ayat{font-style:italic;opacity:.85}
+.couple{display:grid;gap:2.5rem;margin-top:2rem}
+.couple h3{font-size:2rem}
+.couple small{display:block;opacity:.7}
+
+/* Countdown */
+#count{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:1.5rem}
+#count div{background:var(--card);border-radius:14px;padding:1rem .2rem}
+#count b{display:block;font:400 2rem var(--serif)}
+#count small{font-size:.75rem;opacity:.7}
+
+.card{background:var(--card);border-radius:18px;padding:1.6rem;margin-top:1.2rem;border:1px solid color-mix(in srgb,var(--gold) 35%,transparent)}
+.card h3{font-size:1.7rem;margin-bottom:.3rem}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.5rem}
+
+/* Galeri */
+#gal{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(7rem,28vw,11rem);gap:.6rem;margin-top:1.5rem}
+.g:nth-child(1){grid-column:span 2;grid-row:span 2}
+.g:nth-child(2){grid-row:span 2}
+.g{position:relative;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--blush);color:var(--text);font:300 .85rem var(--sans);display:grid;place-items:center}
+.g img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.92);display:none;place-items:center;padding:1rem}
+#lb.show{display:grid}
+#lb img{max-width:100%;max-height:100%;border-radius:8px}
+/* RSVP */
+form{display:grid;gap:.9rem;text-align:left;margin-top:1.5rem}
+label{font-size:.9rem;font-weight:400}
+input,select,textarea{width:100%;font:inherit;padding:.8rem 1rem;border-radius:12px;border:1px solid color-mix(in srgb,var(--text) 25%,transparent);background:var(--card);color:var(--text)}
+form button{justify-self:center;margin-top:.5rem}
+
+/* Gift */
+.rek{font:500 1.4rem var(--sans);letter-spacing:.05em;margin:.4rem 0}
+#toast{position:fixed;left:50%;bottom:calc(5rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:.6rem 1.2rem;border-radius:999px;opacity:0;transition:.3s;z-index:70;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+footer{padding:3rem 1.5rem 6rem;text-align:center;font-size:.9rem;opacity:.75}
+
+#music{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:60;width:3rem;height:3rem;padding:0;border-radius:50%;display:none;place-items:center;font-size:1.2rem}
+#music.show{display:grid}
+@media(prefers-reduced-motion:reduce){#cover::before,#cover::after,#cover .inner,#toast{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="locked">
+
+<!-- COVER -->
+<div id="cover">
+  <div class="inner">
+    <p>Undangan Pernikahan</p>
+    <h1 class="cover-names" id="cName"></h1>
+    <p class="to">Kepada Yth.<b id="guest">Tamu Undangan</b></p>
+    <button id="openBtn">Buka Undangan</button>
+  </div>
+</div>
+
+<main>
+<section id="hero">
+  <p class="small">KAMI MENIKAH</p>
+  <h1 id="hName"></h1>
+  <p class="date" id="hDate"></p>
+</section>
+
+<section>
+  <h2>Bismillah</h2>
+  <p class="ayat">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya. <br>(QS. Ar-Rum: 21)</p>
+  <div class="couple" id="couple"></div>
+</section>
+
+<section>
+  <h2>Menghitung Hari</h2>
+  <div id="count" aria-live="off"></div>
+</section>
+
+<section>
+  <h2>Acara</h2>
+  <div class="card"><h3>Akad Nikah</h3><p id="akad"></p></div>
+  <div class="card"><h3>Resepsi</h3><p id="resepsi"></p></div>
+  <p style="margin-top:1.5rem" id="venue"></p>
+  <div class="actions">
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">Buka Peta</a>
+    <a class="btn ghost" id="calBtn" target="_blank" rel="noopener">Simpan ke Kalender</a>
+  </div>
+</section>
+
+<section id="galeri">
+  <h2>Galeri Foto</h2>
+  <div id="gal"></div>
+</section>
+
+<section>
+  <h2>Konfirmasi Kehadiran</h2>
+  <p>Mohon konfirmasi agar kami bisa menyiapkan tempat untuk Anda. Jawaban akan terkirim lewat WhatsApp.</p>
+  <form id="rsvp">
+    <div><label for="nama">Nama</label><input id="nama" required></div>
+    <div><label for="hadir">Kehadiran</label>
+      <select id="hadir"><option>Hadir</option><option>Tidak hadir</option><option>Masih ragu</option></select></div>
+    <div><label for="jml">Jumlah tamu</label><input id="jml" type="number" min="1" max="10" value="1"></div>
+    <div><label for="ucap">Ucapan & doa</label><textarea id="ucap" rows="3"></textarea></div>
+    <button type="submit">Kirim lewat WhatsApp</button>
+  </form>
+</section>
+
+<section>
+  <h2>Hadiah Digital</h2>
+  <p>Doa restu Anda sudah sangat berarti. Jika ingin berbagi tanda kasih, Anda dapat mengirimnya ke rekening berikut.</p>
+  <div id="gifts"></div>
+</section>
+</main>
+
+<footer>
+  <p>Terima kasih atas doa dan kehadiran Anda.</p>
+  <p id="fName" style="font:1.6rem var(--serif);margin-top:.5rem"></p>
+</footer>
+
+<button id="music" class="ghost" aria-label="Putar atau jeda musik">♪</button>
+<audio id="audio" loop preload="none"></audio>
+<div id="lb" role="dialog" aria-label="Foto diperbesar"><img id="lbImg" alt=""></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ===== EDIT BAGIAN INI SAJA ===== */
+const CFG = {
+  photo: "",   // foto mempelai untuk background awal, mis. "foto-mempelai.jpg". Kosongkan = tanpa foto
+  gallery: ["galeri/1.jpg","galeri/2.jpg","galeri/3.jpg","galeri/4.jpg"], // 4 slot: foto 1 = besar/lebar, foto 2 = tinggi, foto 3 & 4 = kecil. [] = sembunyikan galeri
+  bride: { nick:"Perempuan", full:"Mempelai Perempuan", parents:"Putri dari (....) & (....)" },
+  groom: { nick:"Laki-laki", full:"Mempelai Laki-laki", parents:"Putra dari (....) & (....)" },
+  akad:    { iso:"2027-03-20T08:00:00+08:00", label:"Sabtu, 20 Maret 2027 · 08.00 WITA" },
+  resepsi: { iso:"2027-03-20T11:00:00+08:00", label:"Sabtu, 20 Maret 2027 · 11.00 – 14.00 WITA" },
+  venue: { name:"Gedung Serbaguna Anging Mammiri", address:"Jl. Contoh No. 1, Makassar", mapQuery:"Gedung Anging Mammiri Makassar" },
+  whatsapp: "6281234567890",           // nomor tujuan RSVP, format 62xxxx tanpa + atau 0
+  music: "",                           // isi path/URL mp3, mis. "musik.mp3". Kosongkan jika tidak pakai
+  gifts: [
+    { bank:"BCA",   no:"1234567890", name:"Aisyah Putri Maharani" },
+    { bank:"DANA",  no:"081234567890", name:"Raka Pratama" }
+  ]
+};
+/* ================================ */
+
+const $ = id => document.getElementById(id);
+const toast = t => { const e=$('toast'); e.textContent=t; e.classList.add('show'); setTimeout(()=>e.classList.remove('show'),1800); };
+const names = `${CFG.bride.nick}<span>&</span>${CFG.groom.nick}`;
+$('cName').innerHTML = names;
+$('hName').innerHTML = `${CFG.bride.nick}<em>&</em>${CFG.groom.nick}`;
+$('fName').textContent = `${CFG.bride.nick} & ${CFG.groom.nick}`;
+if (CFG.photo) { const h=$('hero'); h.classList.add('has-photo'); h.style.setProperty('--photo',`url("${CFG.photo}")`); }
+$('hDate').textContent = CFG.resepsi.label.split(' · ')[0];
+
+// Nama tamu dari link: ?to=Budi+Santoso
+const to = new URLSearchParams(location.search).get('to');
+if (to) { $('guest').textContent = to; $('nama').value = to; }
+
+$('couple').innerHTML = [CFG.bride, CFG.groom].map(p =>
+  `<div><h3>${p.full}</h3><small>${p.parents}</small></div>`).join('');
+$('akad').textContent = CFG.akad.label;
+$('resepsi').textContent = CFG.resepsi.label;
+$('venue').innerHTML = `<b>${CFG.venue.name}</b><br>${CFG.venue.address}`;
+$('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CFG.venue.mapQuery);
+
+// Google Calendar
+const fmt = d => new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,'');
+const start = new Date(CFG.akad.iso), end = new Date(new Date(CFG.resepsi.iso).getTime()+3*3600e3);
+$('calBtn').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='
+  + encodeURIComponent(`Pernikahan ${CFG.bride.nick} & ${CFG.groom.nick}`)
+  + `&dates=${fmt(start)}/${fmt(end)}&location=` + encodeURIComponent(CFG.venue.name+', '+CFG.venue.address);
+
+// Countdown
+function tick(){
+  let s = Math.max(0, Math.floor((new Date(CFG.akad.iso) - Date.now())/1000));
+  const v = [['Hari',86400],['Jam',3600],['Menit',60],['Detik',1]].map(([l,n])=>{const x=Math.floor(s/n); s%=n; return `<div><b>${x}</b><small>${l}</small></div>`;});
+  $('count').innerHTML = v.join('');
+}
+tick(); setInterval(tick,1000);
+
+// Galeri
+$('galeri').hidden = !CFG.gallery.length;
+$('gal').innerHTML = CFG.gallery.map((s,i)=>`<button class="g" data-i="${i}" aria-label="Perbesar foto ${i+1}">Foto ${i+1}<img src="${s}" alt="" loading="lazy" onerror="this.remove()"></button>`).join('');
+$('gal').addEventListener('click', e => { const im=e.target.closest('.g')?.querySelector('img'); if(!im) return; $('lbImg').src=im.src; $('lb').classList.add('show'); });
+$('lb').addEventListener('click', () => $('lb').classList.remove('show'));
+addEventListener('keydown', e => { if(e.key==='Escape') $('lb').classList.remove('show'); });
+
+// Hadiah digital
+$('gifts').innerHTML = CFG.gifts.map((g,i)=>
+  `<div class="card"><h3>${g.bank}</h3><div class="rek">${g.no}</div><p>a.n. ${g.name}</p>
+   <div class="actions"><button class="ghost" data-i="${i}">Salin nomor</button></div></div>`).join('');
+$('gifts').addEventListener('click', e => {
+  const b = e.target.closest('button[data-i]'); if(!b) return;
+  const no = CFG.gifts[b.dataset.i].no;
+  (navigator.clipboard ? navigator.clipboard.writeText(no) : Promise.reject()).then(()=>toast('Nomor tersalin'),()=>toast(no));
+});
+
+// RSVP -> WhatsApp
+$('rsvp').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `Halo, saya ${$('nama').value}.\nKonfirmasi: ${$('hadir').value} (${$('jml').value} orang)\nUcapan: ${$('ucap').value || '-'}`;
+  window.open(`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+
+// Musik + buka undangan
+const audio = $('audio'), mBtn = $('music');
+if (CFG.music) { audio.src = CFG.music; mBtn.classList.add('show'); }
+mBtn.addEventListener('click', () => { audio.paused ? audio.play() : audio.pause(); });
+$('openBtn').addEventListener('click', () => {
+  $('cover').classList.add('open');
+  document.body.classList.remove('locked');
+  if (CFG.music) audio.play().catch(()=>{});
+  setTimeout(()=>$('cover').classList.add('gone'), 1500);
+});
+</script>
+</body>
+</html>
